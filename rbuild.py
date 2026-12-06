@@ -60,6 +60,8 @@ else:
 class BuildSizeConfig:
     NANO = 'nano'
     MINI = 'mini'
+    MINI_V2 = 'mini_v2'
+    MINI_V2_TOP = 'mini_v2_top'
     MICRO = 'micro'
     CUSTOM = 'custom'
 
@@ -123,7 +125,8 @@ def main():
     parser.add_argument(
         '-c',
         default=BuildSizeConfig.MICRO,
-        choices=[BuildSizeConfig.NANO, BuildSizeConfig.MINI, BuildSizeConfig.MICRO, BuildSizeConfig.CUSTOM],
+        choices=[BuildSizeConfig.NANO, BuildSizeConfig.MINI, BuildSizeConfig.MINI_V2,
+                 BuildSizeConfig.MINI_V2_TOP, BuildSizeConfig.MICRO, BuildSizeConfig.CUSTOM],
         help='Build size config profile. This will determine the size of the rack you wish to generate. '
              'For actual dimensions, please see rackFrame.scad.'
     )

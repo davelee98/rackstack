@@ -8,7 +8,8 @@ yBar();
 module yBar() {
 
   applyOnYBarBothCorners(to="basePlate", trans=yBarBasePlateConnectorTrans)
-  applyOnYBarBothCorners(to="stackConnector", trans=yBarStackConnectorTrans)
+  applyOnYBarBothCorners(to="stackConnector", trans=yBarStackConnectorTrans,
+                        enabled=yBarStackSockets)
   applySideModules()
   applyOnYBarBothCorners(to="mainRail", trans=yBarMainRailConnectorTrans)
   applyOnYBarBothCorners(to="xBar", trans=yBarXBarConnectorTrans)
@@ -17,7 +18,8 @@ module yBar() {
   module yBarBase() {
     intersection() {
       difference() {
-        sphericalFiletEdge(yBarWidth, yBarDepth, yBarHeight, yBarRoundness);
+        sphericalFiletEdge(yBarWidth, yBarDepth, yBarHeight, yBarRoundness,
+                           bedChamfer=barBedChamfer);
 
         translate(v = [yBarWallThickness, joinCornerDepth, yBarWallThickness])
         cylindricalFiletEdge(yBarWidth, yBarDepth-2*joinCornerDepth, yBarHeight, yBarRoundness-yBarWallThickness);
@@ -28,10 +30,14 @@ module yBar() {
   }
 
   // Helper module to apply connectors to both corners
-  module applyOnYBarBothCorners(to, trans) {
-    applyConnector(on="yBar", to=to, trans=trans)
-    applyConnector(on="yBar", to=to, trans=yBarMirrorOtherCornerTrans * trans)
-    children(0);
+  module applyOnYBarBothCorners(to, trans, enabled=true) {
+    if (enabled) {
+      applyConnector(on="yBar", to=to, trans=trans)
+      applyConnector(on="yBar", to=to, trans=yBarMirrorOtherCornerTrans * trans)
+        children(0);
+    } else {
+      children(0);
+    }
   }
 
 

@@ -3,6 +3,16 @@ profileName = "default";
 
 fixedSideModules = true;
 
+_miniProfileConfig = [
+  ["maxUnitWidth", 205],
+  ["maxUnitDepth", 205],
+  ["numRailScrews", 16]
+];
+
+_miniV2ProfileConfig = concat(_miniProfileConfig, [
+  ["barBedChamfer", true]
+]);
+
 _profileConfigs = [
     // You can introduce a custom profile like:
     /*
@@ -22,6 +32,8 @@ _profileConfigs = [
       ["mainRailSideMountScrewType", "m4"],
       ["rackFrameScrewType", "m3"],
       ["baseRoundness", 5],
+      ["barBedChamfer", false],
+      ["yBarStackSockets", true],
     ]],
     ["nano", [
       ["maxUnitWidth", 105],
@@ -33,11 +45,11 @@ _profileConfigs = [
       ["maxUnitDepth", 180],
       ["numRailScrews", 12]
     ]],
-    ["mini", [
-      ["maxUnitWidth", 205],
-      ["maxUnitDepth", 205],
-      ["numRailScrews", 16]
-    ]]
+    ["mini", _miniProfileConfig],
+    ["mini_v2", _miniV2ProfileConfig],
+    ["mini_v2_top", concat(_miniV2ProfileConfig, [
+      ["yBarStackSockets", false]
+    ])]
   ];
 
 function _getConfigValueRaw(profile, varName) = profile[search([varName], profile)[0]][1];
@@ -86,3 +98,9 @@ assert(rackFrameScrewType == "m3");
 
 // Fillet radius for main rack profile
 baseRoundness = getConfig("baseRoundness");
+
+// Blend the outside bottom fillets of the X- and Y-bars into 45-degree chamfers.
+barBedChamfer = getConfig("barBedChamfer");
+
+// Include the stacking and foot sockets and the screws that retain their plugs.
+yBarStackSockets = getConfig("yBarStackSockets");

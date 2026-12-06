@@ -15,7 +15,8 @@ module xBar() {
     intersection() {
 
       difference() {
-        cylindricalFiletEdge(xBarY, xBarX, xBarHeight, xBarRoundness);
+        cylindricalFiletEdge(xBarY, xBarX, xBarHeight, xBarRoundness,
+                             bedChamfer=barBedChamfer);
 
         union() {
           translate(v = [xBarWallThickness, xBarSideThickness, xBarWallThickness])
